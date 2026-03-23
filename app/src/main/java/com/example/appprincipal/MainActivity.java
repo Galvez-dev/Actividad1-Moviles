@@ -7,23 +7,23 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
-    Button btnCalculadora, btnAgenda;
+    Button btnAdmin, btnUsuario;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        btnCalculadora = findViewById(R.id.btnCalculadora);
-        btnAgenda = findViewById(R.id.btnAgenda);
+        btnAdmin = findViewById(R.id.btnAdmin);
+        btnUsuario = findViewById(R.id.btnUsuario);
 
-        btnCalculadora.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, CalculadoraActivity.class);
+        btnAdmin.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, AdminActivity.class);
             startActivity(intent);
         });
 
-        btnAgenda.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, AgendaActivity.class);
+        btnUsuario.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, LoginActivity.class);
             startActivity(intent);
         });
     }

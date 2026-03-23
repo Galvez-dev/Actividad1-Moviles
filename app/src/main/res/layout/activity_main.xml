@@ -10,27 +10,27 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Menú Principal"
+        android:text="Bienvenido"
         android:textSize="28sp"
         android:textStyle="bold"
         android:textColor="#9177F2"
         android:layout_marginBottom="48dp"/>
 
     <Button
-        android:id="@+id/btnCalculadora"
+        android:id="@+id/btnAdmin"
         android:layout_width="match_parent"
         android:layout_height="60dp"
-        android:text="Calculadora"
+        android:text="Administrador"
         android:textSize="18sp"
         android:textColor="#FFFFFF"
         android:backgroundTint="#9177F2"
         android:layout_marginBottom="24dp"/>
 
     <Button
-        android:id="@+id/btnAgenda"
+        android:id="@+id/btnUsuario"
         android:layout_width="match_parent"
         android:layout_height="60dp"
-        android:text="Agenda"
+        android:text="Usuario"
         android:textSize="18sp"
         android:textColor="#FFFFFF"
         android:backgroundTint="#77A0F2"/>
