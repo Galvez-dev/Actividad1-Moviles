@@ -21,7 +21,6 @@
             android:gravity="center"
             android:layout_marginBottom="32dp"/>
 
-        <!-- Buscador -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -54,7 +53,6 @@
                 android:textColorHint="@color/colorTextSecondary"
                 android:layout_marginEnd="8dp"/>
 
-
             <Button
                 android:id="@+id/bBuscar"
                 android:layout_width="wrap_content"
@@ -66,7 +64,6 @@
 
         </LinearLayout>
 
-        <!-- Identificación -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -115,7 +112,7 @@
             android:focusable="false"
             android:clickable="false"/>
 
-        <!-- Contacto -->
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -164,7 +161,7 @@
             android:focusable="false"
             android:clickable="false"/>
 
-        <!-- Personal -->
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -202,7 +199,7 @@
             android:focusable="false"
             android:clickable="false"/>
 
-        <!-- Gustos -->
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -223,6 +220,32 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Gustos"
+            android:textColor="@color/colorTextPrimary"
+            android:textColorHint="@color/colorTextSecondary"
+            android:layout_marginBottom="24dp"
+            android:focusable="false"
+            android:clickable="false"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Preferencias"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/colorAccent"
+            android:layout_marginBottom="4dp"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/colorDivider"
+            android:layout_marginBottom="12dp"/>
+
+        <EditText
+            android:id="@+id/edtPreferencias2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Preferencias"
             android:textColor="@color/colorTextPrimary"
             android:textColorHint="@color/colorTextSecondary"
             android:layout_marginBottom="32dp"

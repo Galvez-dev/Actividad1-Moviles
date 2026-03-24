@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Preferencias"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="@color/colorTextPrimary"
+            android:gravity="center"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Selecciona tus preferencias"
+            android:textSize="13sp"
+            android:textColor="@color/colorTextSecondary"
+            android:gravity="center"
+            android:layout_marginBottom="32dp"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/colorDivider"
+            android:layout_marginBottom="16dp"/>
+
+        <CheckBox
+            android:id="@+id/checkMusicaRock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Música Rock"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkMusicaPop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Música Pop"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkComidaItaliana"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Comida Italiana"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkComidaJaponesa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Comida Japonesa"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkDeporteFutbol"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Deporte: Fútbol"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkDeporteNatacion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Deporte: Natación"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkPeliculaAccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Películas de Acción"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkPeliculaComedia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Películas de Comedia"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkViajePlaya"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Viajes a la Playa"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkViajeMontana"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Viajes a la Montaña"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="32dp"/>
+
+        <Button
+            android:id="@+id/btnGuardarPreferencias"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Guardar Preferencias"
+            android:textColor="@color/colorSurface"
+            android:backgroundTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <Button
+            android:id="@+id/btnRegresarPreferencias"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Regresar"
+            android:textColor="@color/colorSurface"
+            android:backgroundTint="@color/colorAccent"/>
+
+    </LinearLayout>
+</ScrollView>

@@ -21,11 +21,10 @@
             android:gravity="center"
             android:layout_marginBottom="32dp"/>
 
-        <!-- Identificación -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text=" Identificación"
+            android:text="Identificación"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="@color/colorAccent"
@@ -67,7 +66,6 @@
             android:textColorHint="@color/colorTextSecondary"
             android:layout_marginBottom="24dp"/>
 
-        <!-- Contacto -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -113,7 +111,6 @@
             android:textColorHint="@color/colorTextSecondary"
             android:layout_marginBottom="24dp"/>
 
-        <!-- Personal -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -151,7 +148,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="32dp">
 
             <RadioButton
                 android:id="@+id/rbFemenino"
@@ -172,56 +169,24 @@
 
         </RadioGroup>
 
-        <!-- Gustos -->
-        <TextView
+        <Button
+            android:id="@+id/btnGustos"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Gustos"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:textColor="@color/colorAccent"
-            android:layout_marginBottom="4dp"/>
+            android:textColor="@color/colorSurface"
+            android:backgroundTint="@color/colorAccent"
+            android:layout_marginBottom="8dp"/>
 
-        <View
+        <Button
+            android:id="@+id/btnPreferencias"
             android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/colorDivider"
-            android:layout_marginBottom="12dp"/>
-
-        <CheckBox
-            android:id="@+id/checkCine"
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Cine"
-            android:textColor="@color/colorTextPrimary"
-            android:buttonTint="@color/colorPrimary"/>
+            android:text="Preferencias"
+            android:textColor="@color/colorSurface"
+            android:backgroundTint="@color/colorAccent"
+            android:layout_marginBottom="24dp"/>
 
-        <CheckBox
-            android:id="@+id/checkDeportes"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Deportes"
-            android:textColor="@color/colorTextPrimary"
-            android:buttonTint="@color/colorPrimary"/>
-
-        <CheckBox
-            android:id="@+id/checkMusica"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Música"
-            android:textColor="@color/colorTextPrimary"
-            android:buttonTint="@color/colorPrimary"/>
-
-        <CheckBox
-            android:id="@+id/checkViajes"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Viajes"
-            android:textColor="@color/colorTextPrimary"
-            android:layout_marginBottom="32dp"
-            android:buttonTint="@color/colorPrimary"/>
-
-        <!-- Botones finales -->
         <Button
             android:id="@+id/bnuevo"
             android:layout_width="match_parent"
@@ -230,24 +195,36 @@
             android:text="Guardar"
             android:backgroundTint="@color/colorPrimary"
             android:textColor="@color/colorSurface"
-            android:layout_marginBottom="16dp"/>
+            android:layout_marginBottom="8dp"/>
 
         <Button
-            android:id="@+id/btnVerContactos"
+            android:id="@+id/btnBuscarUsuario"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:onClick="verAgenda"
-            android:text="Ver Contactos"
+            android:layout_marginBottom="8dp"
             android:backgroundTint="@color/colorAccent"
-            android:textColor="@color/colorSurface"/>
+            android:onClick="verAgenda"
+            android:text="Buscar usuario"
+            android:textColor="@color/colorSurface" />
+
+        <Button
+            android:id="@+id/btnModificar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:backgroundTint="@color/colorAccent"
+            android:text="Modificar usuario"
+            android:textColor="@color/colorSurface" />
+
         <Button
             android:id="@+id/btnRegresar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Regresar al Menú"
             android:textColor="#FFFFFF"
-            android:backgroundTint="#9177F2"
+            android:backgroundTint="@color/colorPrimary"
             android:onClick="regresar"
-            android:layout_marginTop="16dp"/>
+            android:layout_marginBottom="16dp"/>
+
     </LinearLayout>
 </ScrollView>

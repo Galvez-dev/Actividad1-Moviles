@@ -5,6 +5,26 @@
     android:orientation="vertical"
     android:background="#F0F2FF">
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="#F0F2FF"
+        android:padding="4dp">
+
+        <Button
+            android:id="@+id/btnRegresarCalc"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:backgroundTint="#F0F2FF"
+            android:elevation="0dp"
+            android:onClick="regresarMenu"
+            android:text="← Volver al menú"
+            android:textColor="#9177F2"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+
     <EditText
         android:id="@+id/caja"
         android:layout_width="match_parent"
@@ -12,19 +32,42 @@
         android:layout_weight="1.5"
         android:inputType="none"
         android:background="#F0F2FF"
-        android:textColor="#000000"
+        android:textColor="#9177F2"
         android:textSize="32sp"
         android:gravity="end|center_vertical"
         android:padding="16dp"/>
 
+
+    <!-- Fila 1: M, MR, AC, C -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="0.8"
-        android:orientation="horizontal"
-        android:background="#F0F2FF">
+        android:layout_weight="0.7"
+        android:orientation="horizontal">
 
+        <Button
+            android:id="@+id/bm"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="2dp"
+            android:onClick="guardarMemoria"
+            android:text="M"
+            android:textSize="14sp"
+            android:backgroundTint="#8B88F2"
+            android:textColor="#FFFFFF"/>
 
+        <Button
+            android:id="@+id/bmr"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="2dp"
+            android:onClick="recuperarMemoria"
+            android:text="MR"
+            android:textSize="14sp"
+            android:backgroundTint="#8B88F2"
+            android:textColor="#FFFFFF"/>
 
         <Button
             android:id="@+id/bac"
@@ -34,7 +77,7 @@
             android:layout_margin="2dp"
             android:onClick="borrarTodo"
             android:text="AC"
-            android:textSize="24sp"
+            android:textSize="14sp"
             android:backgroundTint="#9177F2"
             android:textColor="#FFFFFF"/>
 
@@ -46,21 +89,54 @@
             android:layout_margin="2dp"
             android:onClick="borrar"
             android:text="C"
-            android:textSize="24sp"
+            android:textSize="14sp"
             android:backgroundTint="#9177F2"
             android:textColor="#FFFFFF"/>
 
+    </LinearLayout>
+
+    <!-- Fila 2: 7, 8, 9, / -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="0.7"
+        android:orientation="horizontal">
+
         <Button
-            android:id="@+id/bp"
+            android:id="@+id/b7"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_margin="2dp"
-            android:onClick="agregar"
-            android:text="."
-            android:textSize="24sp"
-            android:backgroundTint="#9177F2"
-            android:textColor="#FFFFFF"/>
+            android:onClick="t7"
+            android:text="7"
+            android:textSize="16sp"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="#000000"/>
+
+        <Button
+            android:id="@+id/b8"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="2dp"
+            android:onClick="t8"
+            android:text="8"
+            android:textSize="16sp"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="#000000"/>
+
+        <Button
+            android:id="@+id/b9"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="2dp"
+            android:onClick="t9"
+            android:text="9"
+            android:textSize="16sp"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="#000000"/>
 
         <Button
             android:id="@+id/bdiv"
@@ -76,45 +152,46 @@
 
     </LinearLayout>
 
+    <!-- Fila 3: 4, 5, 6, * -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="0.8"
+        android:layout_weight="0.7"
         android:orientation="horizontal">
 
         <Button
-            android:id="@+id/b7"
+            android:id="@+id/b4"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_margin="2dp"
-            android:onClick="t7"
-            android:text="7"
-            android:textSize="24sp"
+            android:onClick="t4"
+            android:text="4"
+            android:textSize="16sp"
             android:backgroundTint="#FFFFFF"
             android:textColor="#000000"/>
 
         <Button
-            android:id="@+id/b8"
+            android:id="@+id/b5"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_margin="2dp"
-            android:onClick="t8"
-            android:text="8"
-            android:textSize="24sp"
+            android:onClick="t5"
+            android:text="5"
+            android:textSize="16sp"
             android:backgroundTint="#FFFFFF"
             android:textColor="#000000"/>
 
         <Button
-            android:id="@+id/b9"
+            android:id="@+id/b6"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_margin="2dp"
-            android:onClick="t9"
-            android:text="9"
-            android:textSize="24sp"
+            android:onClick="t6"
+            android:text="6"
+            android:textSize="16sp"
             android:backgroundTint="#FFFFFF"
             android:textColor="#000000"/>
 
@@ -132,45 +209,46 @@
 
     </LinearLayout>
 
+    <!-- Fila 4: 1, 2, 3, - -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="0.8"
+        android:layout_weight="0.7"
         android:orientation="horizontal">
 
         <Button
-            android:id="@+id/b4"
+            android:id="@+id/b1"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_margin="2dp"
-            android:onClick="t4"
-            android:text="4"
-            android:textSize="24sp"
+            android:onClick="t1"
+            android:text="1"
+            android:textSize="16sp"
             android:backgroundTint="#FFFFFF"
             android:textColor="#000000"/>
 
         <Button
-            android:id="@+id/b5"
+            android:id="@+id/b2"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_margin="2dp"
-            android:onClick="t5"
-            android:text="5"
-            android:textSize="24sp"
+            android:onClick="t2"
+            android:text="2"
+            android:textSize="16sp"
             android:backgroundTint="#FFFFFF"
             android:textColor="#000000"/>
 
         <Button
-            android:id="@+id/b6"
+            android:id="@+id/b3"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_margin="2dp"
-            android:onClick="t6"
-            android:text="6"
-            android:textSize="24sp"
+            android:onClick="t3"
+            android:text="3"
+            android:textSize="16sp"
             android:backgroundTint="#FFFFFF"
             android:textColor="#000000"/>
 
@@ -188,47 +266,48 @@
 
     </LinearLayout>
 
+    <!-- Fila 5: 0, ., =, + -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="0.8"
+        android:layout_weight="0.7"
         android:orientation="horizontal">
 
         <Button
-            android:id="@+id/b1"
+            android:id="@+id/b0"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_margin="2dp"
-            android:onClick="t1"
-            android:text="1"
-            android:textSize="24sp"
+            android:onClick="t0"
+            android:text="0"
+            android:textSize="16sp"
             android:backgroundTint="#FFFFFF"
             android:textColor="#000000"/>
 
         <Button
-            android:id="@+id/b2"
+            android:id="@+id/bp"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_margin="2dp"
-            android:onClick="t2"
-            android:text="2"
+            android:onClick="agregar"
+            android:text="."
             android:textSize="24sp"
-            android:backgroundTint="#FFFFFF"
-            android:textColor="#000000"/>
+            android:backgroundTint="#9177F2"
+            android:textColor="#FFFFFF"/>
 
         <Button
-            android:id="@+id/b3"
+            android:id="@+id/bigual"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_margin="2dp"
-            android:onClick="t3"
-            android:text="3"
+            android:onClick="igual"
+            android:text="="
             android:textSize="24sp"
-            android:backgroundTint="#FFFFFF"
-            android:textColor="#000000"/>
+            android:backgroundTint="#77A0F2"
+            android:textColor="#FFFFFF"/>
 
         <Button
             android:id="@+id/bmas"
@@ -244,43 +323,4 @@
 
     </LinearLayout>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="0.8"
-        android:orientation="horizontal">
-
-        <Button
-            android:id="@+id/b0"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="2"
-            android:layout_margin="2dp"
-            android:onClick="t0"
-            android:text="0"
-            android:textSize="24sp"
-            android:backgroundTint="#FFFFFF"
-            android:textColor="#000000"/>
-
-        <Button
-            android:id="@+id/bigual"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="2"
-            android:layout_margin="2dp"
-            android:onClick="igual"
-            android:text="="
-            android:textSize="24sp"
-            android:backgroundTint="#77A0F2"
-            android:textColor="#FFFFFF"/>
-
-    </LinearLayout>
-    <Button
-        android:id="@+id/btnRegresar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Regresar al Menú"
-        android:textColor="#FFFFFF"
-        android:backgroundTint="#9177F2"
-        android:onClick="regresar"/>
 </LinearLayout>
