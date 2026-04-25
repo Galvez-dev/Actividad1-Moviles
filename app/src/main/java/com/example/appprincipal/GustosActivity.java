@@ -1,9 +1,7 @@
 package com.example.appprincipal;
 
 import android.os.Bundle;
-import android.widget.Button;
-import android.widget.CheckBox;
-import android.widget.Toast;
+import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class GustosActivity extends AppCompatActivity {
@@ -18,20 +16,20 @@ public class GustosActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gustos);
 
-        checkCine = findViewById(R.id.checkCine);
-        checkDeportes = findViewById(R.id.checkDeportes);
-        checkMusica = findViewById(R.id.checkMusica);
-        checkViajes = findViewById(R.id.checkViajes);
-        checkLectura = findViewById(R.id.checkLectura);
-        checkCocina = findViewById(R.id.checkCocina);
-        checkFotografia = findViewById(R.id.checkFotografia);
+        checkCine        = findViewById(R.id.checkCine);
+        checkDeportes    = findViewById(R.id.checkDeportes);
+        checkMusica      = findViewById(R.id.checkMusica);
+        checkViajes      = findViewById(R.id.checkViajes);
+        checkLectura     = findViewById(R.id.checkLectura);
+        checkCocina      = findViewById(R.id.checkCocina);
+        checkFotografia  = findViewById(R.id.checkFotografia);
         checkVideojuegos = findViewById(R.id.checkVideojuegos);
-        checkTeatro = findViewById(R.id.checkTeatro);
-        checkBaile = findViewById(R.id.checkBaile);
-        btnGuardarGustos = findViewById(R.id.btnGuardarGustos);
+        checkTeatro      = findViewById(R.id.checkTeatro);
+        checkBaile       = findViewById(R.id.checkBaile);
+        btnGuardarGustos  = findViewById(R.id.btnGuardarGustos);
         btnRegresarGustos = findViewById(R.id.btnRegresarGustos);
 
-        // Cargar gustos existentes si ya fueron guardados antes
+        // Cargar gustos existentes
         for (Gustos g : AgendaActivity.listaGustos) {
             if (g.getCedula().equals(AgendaActivity.cedulaTemp)) {
                 checkCine.setChecked(g.isCine());
@@ -49,7 +47,6 @@ public class GustosActivity extends AppCompatActivity {
         }
 
         btnGuardarGustos.setOnClickListener(v -> {
-            // Buscar si ya existe un objeto Gustos para esta cedula
             Gustos gustoExistente = null;
             for (Gustos g : AgendaActivity.listaGustos) {
                 if (g.getCedula().equals(AgendaActivity.cedulaTemp)) {
@@ -57,8 +54,6 @@ public class GustosActivity extends AppCompatActivity {
                     break;
                 }
             }
-
-            // Si no existe crear uno nuevo
             if (gustoExistente == null) {
                 gustoExistente = new Gustos();
                 gustoExistente.setCedula(AgendaActivity.cedulaTemp);
@@ -75,6 +70,8 @@ public class GustosActivity extends AppCompatActivity {
             gustoExistente.setVideojuegos(checkVideojuegos.isChecked());
             gustoExistente.setTeatro(checkTeatro.isChecked());
             gustoExistente.setBaile(checkBaile.isChecked());
+
+            DataManager.guardarGustos(this);
 
             Toast.makeText(this, "Gustos guardados correctamente", Toast.LENGTH_SHORT).show();
             finish();

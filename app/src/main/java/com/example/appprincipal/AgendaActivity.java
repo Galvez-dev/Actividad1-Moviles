@@ -1,60 +1,53 @@
 package com.example.appprincipal;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
-import android.widget.Toast;
+import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
+import java.util.ArrayList;
 
 public class AgendaActivity extends AppCompatActivity {
 
-    Button bnuevo;
-    Button btnBuscarUsuario;
-    Button btnGustos;
-    Button btnPreferencias;
-    Button btnModificar;
-    EditText edtNombre;
-    EditText edtApellido;
-    EditText edtCedula;
-    EditText edtTelefono;
-    EditText edtEmail;
-    EditText edtDireccion;
-    EditText edtFechaNacimiento;
+    Button bnuevo, btnGustos, btnPreferencias;
+    EditText edtNombre, edtApellido, edtCedula, edtTelefono;
+    EditText edtEmail, edtDireccion, edtFechaNacimiento;
     RadioGroup radioGroupSexo;
-    RadioButton rbFemenino;
-    RadioButton rbMasculino;
+    RadioButton rbFemenino, rbMasculino;
 
-    // ArrayLists
-    public static java.util.ArrayList<Usuario> listaUsuarios = new java.util.ArrayList<>();
-    public static java.util.ArrayList<Gustos> listaGustos = new java.util.ArrayList<>();
-    public static java.util.ArrayList<Preferencias> listaPreferencias = new java.util.ArrayList<>();
+    public static ArrayList<Usuario>      listaUsuarios     = new ArrayList<>();
+    public static ArrayList<Gustos>       listaGustos       = new ArrayList<>();
+    public static ArrayList<Preferencias> listaPreferencias = new ArrayList<>();
 
     public static String cedulaTemp = "";
+
+    // Delegamos guardar a DataManager
+    public static void guardarUsuarios(Context context)     { DataManager.guardarUsuarios(context); }
+    public static void guardarGustos(Context context)       { DataManager.guardarGustos(context); }
+    public static void guardarPreferencias(Context context) { DataManager.guardarPreferencias(context); }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_agenda);
 
-        bnuevo = findViewById(R.id.bnuevo);
-        btnBuscarUsuario = findViewById(R.id.btnBuscarUsuario);
-        btnGustos = findViewById(R.id.btnGustos);
+        bnuevo          = findViewById(R.id.bnuevo);
+        btnGustos       = findViewById(R.id.btnGustos);
         btnPreferencias = findViewById(R.id.btnPreferencias);
-        btnModificar = findViewById(R.id.btnModificar);
-        edtNombre = findViewById(R.id.edtNombre);
-        edtApellido = findViewById(R.id.edtApellido);
-        edtCedula = findViewById(R.id.edtCedula);
-        edtTelefono = findViewById(R.id.edtTelefono);
-        edtEmail = findViewById(R.id.edtEmail);
-        edtDireccion = findViewById(R.id.edtDireccion);
+        edtNombre       = findViewById(R.id.edtNombre);
+        edtApellido     = findViewById(R.id.edtApellido);
+        edtCedula       = findViewById(R.id.edtCedula);
+        edtTelefono     = findViewById(R.id.edtTelefono);
+        edtEmail        = findViewById(R.id.edtEmail);
+        edtDireccion    = findViewById(R.id.edtDireccion);
         edtFechaNacimiento = findViewById(R.id.edtFechaNacimiento);
-        radioGroupSexo = findViewById(R.id.radioGroupSexo);
-        rbFemenino = findViewById(R.id.rbFemenino);
-        rbMasculino = findViewById(R.id.rbMasculino);
+        radioGroupSexo  = findViewById(R.id.radioGroupSexo);
+        rbFemenino      = findViewById(R.id.rbFemenino);
+        rbMasculino     = findViewById(R.id.rbMasculino);
+
+        // Cargar datos al abrir
+        DataManager.cargarTodo(this);
 
         btnGustos.setOnClickListener(v -> {
             String cedula = edtCedula.getText().toString().trim();
@@ -63,8 +56,7 @@ public class AgendaActivity extends AppCompatActivity {
                 return;
             }
             cedulaTemp = cedula;
-            Intent i = new Intent(this, GustosActivity.class);
-            startActivity(i);
+            startActivity(new Intent(this, GustosActivity.class));
         });
 
         btnPreferencias.setOnClickListener(v -> {
@@ -74,38 +66,30 @@ public class AgendaActivity extends AppCompatActivity {
                 return;
             }
             cedulaTemp = cedula;
-            Intent i = new Intent(this, PreferenciasActivity.class);
-            startActivity(i);
-        });
-
-        btnBuscarUsuario.setOnClickListener(v -> {
-            limpiarCampos();
-            Intent i = new Intent(this, AgendaActivity2.class);
-            startActivity(i);
-        });
-
-        btnModificar.setOnClickListener(v -> {
-            Intent i = new Intent(this, ModificarActivity.class);
-            startActivity(i);
+            startActivity(new Intent(this, PreferenciasActivity.class));
         });
     }
 
     public void nuevo(View v) {
-        String nombre = edtNombre.getText().toString().trim();
+        String nombre   = edtNombre.getText().toString().trim();
         String apellido = edtApellido.getText().toString().trim();
-        String cedula = edtCedula.getText().toString().trim();
+        String cedula   = edtCedula.getText().toString().trim();
 
         if (nombre.isEmpty() || apellido.isEmpty() || cedula.isEmpty()) {
             Toast.makeText(this, "Por favor llena los campos obligatorios", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        String sexo = "";
-        if (rbFemenino.isChecked()) {
-            sexo = "Femenino";
-        } else if (rbMasculino.isChecked()) {
-            sexo = "Masculino";
+        for (Usuario u : listaUsuarios) {
+            if (u.getCedula().equals(cedula)) {
+                Toast.makeText(this, "Ya existe un usuario con esa cédula", Toast.LENGTH_SHORT).show();
+                return;
+            }
         }
+
+        String sexo = "";
+        if (rbFemenino.isChecked())   sexo = "Femenino";
+        else if (rbMasculino.isChecked()) sexo = "Masculino";
 
         Usuario u = new Usuario();
         u.setNombre(nombre);
@@ -118,6 +102,7 @@ public class AgendaActivity extends AppCompatActivity {
         u.setSexo(sexo);
 
         listaUsuarios.add(u);
+        DataManager.guardarUsuarios(this);
 
         limpiarCampos();
         Toast.makeText(this, "Usuario guardado correctamente", Toast.LENGTH_SHORT).show();
@@ -134,13 +119,5 @@ public class AgendaActivity extends AppCompatActivity {
         radioGroupSexo.clearCheck();
     }
 
-    public void verAgenda(View v) {
-        limpiarCampos();
-        Intent i = new Intent(this, AgendaActivity2.class);
-        startActivity(i);
-    }
-
-    public void regresar(View v) {
-        finish();
-    }
+    public void regresar(View v) { finish(); }
 }

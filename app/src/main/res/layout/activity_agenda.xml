@@ -14,7 +14,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Información Personal"
+            android:text="Nuevo Usuario"
             android:textSize="26sp"
             android:textStyle="bold"
             android:textColor="@color/colorTextPrimary"
@@ -198,31 +198,12 @@
             android:layout_marginBottom="8dp"/>
 
         <Button
-            android:id="@+id/btnBuscarUsuario"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:backgroundTint="@color/colorAccent"
-            android:onClick="verAgenda"
-            android:text="Buscar usuario"
-            android:textColor="@color/colorSurface" />
-
-        <Button
-            android:id="@+id/btnModificar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:backgroundTint="@color/colorAccent"
-            android:text="Modificar usuario"
-            android:textColor="@color/colorSurface" />
-
-        <Button
             android:id="@+id/btnRegresar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Regresar al Menú"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="@color/colorPrimary"
+            android:text="Regresar"
+            android:textColor="@color/colorSurface"
+            android:backgroundTint="@color/colorAccent"
             android:onClick="regresar"
             android:layout_marginBottom="16dp"/>
 

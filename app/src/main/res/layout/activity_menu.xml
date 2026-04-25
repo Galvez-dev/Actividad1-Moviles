@@ -50,7 +50,7 @@
         android:text="Regresar"
         android:textSize="18sp"
         android:textColor="#FFFFFF"
-        android:backgroundTint="#BDCAF2"
+        android:backgroundTint="#A693F5"
         android:layout_marginTop="24dp"/>
 
 </LinearLayout>

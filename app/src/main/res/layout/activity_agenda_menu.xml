@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="32dp"
+    android:background="@color/colorBackground">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Agenda"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="@color/colorTextPrimary"
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="¿Qué deseas hacer?"
+        android:textSize="13sp"
+        android:textColor="@color/colorTextSecondary"
+        android:layout_marginBottom="48dp"/>
+
+    <Button
+        android:id="@+id/btnNuevoUsuario"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Nuevo Usuario"
+        android:textSize="16sp"
+        android:textColor="@color/colorSurface"
+        android:backgroundTint="@color/colorPrimary"
+        android:layout_marginBottom="16dp"/>
+
+    <Button
+        android:id="@+id/btnBuscarUsuario"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Buscar Usuario"
+        android:textSize="16sp"
+        android:textColor="@color/colorSurface"
+        android:backgroundTint="@color/colorAccent"
+        android:layout_marginBottom="16dp"/>
+
+    <Button
+        android:id="@+id/btnModificarUsuario"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Modificar Usuario"
+        android:textSize="16sp"
+        android:textColor="@color/colorSurface"
+        android:backgroundTint="@color/colorAccent"
+        android:layout_marginBottom="32dp"/>
+
+    <Button
+        android:id="@+id/btnRegresarAgendaMenu"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Regresar"
+        android:textSize="16sp"
+        android:textColor="@color/colorSurface"
+        android:backgroundTint="@color/colorTextSecondary"/>
+
+</LinearLayout>

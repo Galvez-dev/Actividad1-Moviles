@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AppPrincipal">
         <activity
+            android:name=".AgendaMenuActivity"
+            android:exported="false" />
+        <activity
             android:name=".ModificarActivity"
             android:exported="false" />
         <activity

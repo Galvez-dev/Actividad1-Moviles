@@ -2,8 +2,7 @@ package com.example.appprincipal;
 
 import android.os.Bundle;
 import android.view.View;
-import android.widget.EditText;
-import android.widget.Toast;
+import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class AgendaActivity2 extends AppCompatActivity {
@@ -17,17 +16,20 @@ public class AgendaActivity2 extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_agenda2);
 
-        edtBuscar = findViewById(R.id.edtBuscar);
-        edtCedula2 = findViewById(R.id.edtCedula2);
-        edtNombre2 = findViewById(R.id.edtNombre2);
-        edtApellido2 = findViewById(R.id.edtApellido2);
-        edtTelefono2 = findViewById(R.id.edtTelefono2);
-        edtEmail2 = findViewById(R.id.edtEmail2);
-        edtDireccion2 = findViewById(R.id.edtDireccion2);
+        edtBuscar          = findViewById(R.id.edtBuscar);
+        edtCedula2         = findViewById(R.id.edtCedula2);
+        edtNombre2         = findViewById(R.id.edtNombre2);
+        edtApellido2       = findViewById(R.id.edtApellido2);
+        edtTelefono2       = findViewById(R.id.edtTelefono2);
+        edtEmail2          = findViewById(R.id.edtEmail2);
+        edtDireccion2      = findViewById(R.id.edtDireccion2);
         edtFechaNacimiento2 = findViewById(R.id.edtFechaNacimiento2);
-        edtSexo2 = findViewById(R.id.edtSexo2);
-        edtGustos2 = findViewById(R.id.edtGustos2);
-        edtPreferencias2 = findViewById(R.id.edtPreferencias2);
+        edtSexo2           = findViewById(R.id.edtSexo2);
+        edtGustos2         = findViewById(R.id.edtGustos2);
+        edtPreferencias2   = findViewById(R.id.edtPreferencias2);
+
+        // *** CLAVE: cargar datos desde disco al abrir esta pantalla ***
+        DataManager.cargarTodo(this);
     }
 
     public void buscar(View v) {
@@ -38,7 +40,6 @@ public class AgendaActivity2 extends AppCompatActivity {
             return;
         }
 
-        // Buscar usuario
         Usuario encontrado = null;
         for (Usuario u : AgendaActivity.listaUsuarios) {
             if (u.getCedula().equals(idBuscar)) {
@@ -57,43 +58,43 @@ public class AgendaActivity2 extends AppCompatActivity {
             edtFechaNacimiento2.setText(encontrado.getFechaNacimiento());
             edtSexo2.setText(encontrado.getSexo());
 
-            // Buscar gustos con for each
             StringBuilder gustos = new StringBuilder();
             for (Gustos g : AgendaActivity.listaGustos) {
                 if (g.getCedula().equals(idBuscar)) {
-                    if (g.isCine()) gustos.append("Cine ");
-                    if (g.isDeportes()) gustos.append("Deportes ");
-                    if (g.isMusica()) gustos.append("Música ");
-                    if (g.isViajes()) gustos.append("Viajes ");
-                    if (g.isLectura()) gustos.append("Lectura ");
-                    if (g.isCocina()) gustos.append("Cocina ");
-                    if (g.isFotografia()) gustos.append("Fotografía ");
+                    if (g.isCine())        gustos.append("Cine ");
+                    if (g.isDeportes())    gustos.append("Deportes ");
+                    if (g.isMusica())      gustos.append("Música ");
+                    if (g.isViajes())      gustos.append("Viajes ");
+                    if (g.isLectura())     gustos.append("Lectura ");
+                    if (g.isCocina())      gustos.append("Cocina ");
+                    if (g.isFotografia())  gustos.append("Fotografía ");
                     if (g.isVideojuegos()) gustos.append("Videojuegos ");
-                    if (g.isTeatro()) gustos.append("Teatro ");
-                    if (g.isBaile()) gustos.append("Baile ");
+                    if (g.isTeatro())      gustos.append("Teatro ");
+                    if (g.isBaile())       gustos.append("Baile ");
                     break;
                 }
             }
-            edtGustos2.setText(gustos.toString().trim().isEmpty() ? "Sin gustos registrados" : gustos.toString().trim());
+            edtGustos2.setText(gustos.toString().trim().isEmpty()
+                    ? "Sin gustos registrados" : gustos.toString().trim());
 
-            // Buscar preferencias con for each
             StringBuilder preferencias = new StringBuilder();
             for (Preferencias p : AgendaActivity.listaPreferencias) {
                 if (p.getCedula().equals(idBuscar)) {
-                    if (p.isMusicaRock()) preferencias.append("Rock ");
-                    if (p.isMusicaPop()) preferencias.append("Pop ");
-                    if (p.isComidaItaliana()) preferencias.append("Italiana ");
-                    if (p.isComidaJaponesa()) preferencias.append("Japonesa ");
-                    if (p.isDeporteFutbol()) preferencias.append("Fútbol ");
+                    if (p.isMusicaRock())      preferencias.append("Rock ");
+                    if (p.isMusicaPop())       preferencias.append("Pop ");
+                    if (p.isComidaItaliana())  preferencias.append("Italiana ");
+                    if (p.isComidaJaponesa())  preferencias.append("Japonesa ");
+                    if (p.isDeporteFutbol())   preferencias.append("Fútbol ");
                     if (p.isDeporteNatacion()) preferencias.append("Natación ");
-                    if (p.isPeliculaAccion()) preferencias.append("Acción ");
+                    if (p.isPeliculaAccion())  preferencias.append("Acción ");
                     if (p.isPeliculaComedia()) preferencias.append("Comedia ");
-                    if (p.isViajePlaya()) preferencias.append("Playa ");
-                    if (p.isViajeMontana()) preferencias.append("Montaña ");
+                    if (p.isViajePlaya())      preferencias.append("Playa ");
+                    if (p.isViajeMontana())    preferencias.append("Montaña ");
                     break;
                 }
             }
-            edtPreferencias2.setText(preferencias.toString().trim().isEmpty() ? "Sin preferencias registradas" : preferencias.toString().trim());
+            edtPreferencias2.setText(preferencias.toString().trim().isEmpty()
+                    ? "Sin preferencias registradas" : preferencias.toString().trim());
 
             Toast.makeText(this, "Usuario encontrado", Toast.LENGTH_SHORT).show();
         } else {
@@ -101,7 +102,5 @@ public class AgendaActivity2 extends AppCompatActivity {
         }
     }
 
-    public void regresar(View v) {
-        finish();
-    }
+    public void regresar(View v) { finish(); }
 }

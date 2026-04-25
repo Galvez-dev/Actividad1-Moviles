@@ -21,6 +21,7 @@
             android:gravity="center"
             android:layout_marginBottom="32dp"/>
 
+        <!-- Buscar -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -63,7 +64,7 @@
 
         </LinearLayout>
 
-
+        <!-- Identificación -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -204,6 +205,219 @@
 
         </RadioGroup>
 
+        <!-- ===== GUSTOS ===== -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Gustos"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/colorAccent"
+            android:layout_marginBottom="4dp"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/colorDivider"
+            android:layout_marginBottom="12dp"/>
+
+        <CheckBox
+            android:id="@+id/checkCineM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cine"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkDeportesM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Deportes"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkMusicaM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Música"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkViajesM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Viajes"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkLecturaM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Lectura"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkCocinaM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cocina"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkFotografiaM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Fotografía"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkVideojuegosM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Videojuegos"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkTeatroM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Teatro"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkBaileM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Baile"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="32dp"/>
+
+        <!-- ===== PREFERENCIAS ===== -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Preferencias"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/colorAccent"
+            android:layout_marginBottom="4dp"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/colorDivider"
+            android:layout_marginBottom="12dp"/>
+
+        <CheckBox
+            android:id="@+id/checkMusicaRockM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Música Rock"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkMusicaPopM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Música Pop"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkComidaItalianaM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Comida Italiana"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkComidaJaponesaM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Comida Japonesa"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkDeporteFutbolM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Deporte: Fútbol"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkDeporteNatacionM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Deporte: Natación"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkPeliculaAccionM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Películas de Acción"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkPeliculaComediaM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Películas de Comedia"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkViajePLayaM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Viajes a la Playa"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/checkViajeMontanaM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Viajes a la Montaña"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/colorPrimary"
+            android:layout_marginBottom="32dp"/>
+
+        <!-- Botones -->
         <Button
             android:id="@+id/btnGuardarModificacion"
             android:layout_width="match_parent"

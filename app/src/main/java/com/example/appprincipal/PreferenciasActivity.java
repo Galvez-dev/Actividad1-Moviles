@@ -1,9 +1,7 @@
 package com.example.appprincipal;
 
 import android.os.Bundle;
-import android.widget.Button;
-import android.widget.CheckBox;
-import android.widget.Toast;
+import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class PreferenciasActivity extends AppCompatActivity {
@@ -19,19 +17,20 @@ public class PreferenciasActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_preferencias);
 
-        checkMusicaRock = findViewById(R.id.checkMusicaRock);
-        checkMusicaPop = findViewById(R.id.checkMusicaPop);
-        checkComidaItaliana = findViewById(R.id.checkComidaItaliana);
-        checkComidaJaponesa = findViewById(R.id.checkComidaJaponesa);
-        checkDeporteFutbol = findViewById(R.id.checkDeporteFutbol);
+        checkMusicaRock      = findViewById(R.id.checkMusicaRock);
+        checkMusicaPop       = findViewById(R.id.checkMusicaPop);
+        checkComidaItaliana  = findViewById(R.id.checkComidaItaliana);
+        checkComidaJaponesa  = findViewById(R.id.checkComidaJaponesa);
+        checkDeporteFutbol   = findViewById(R.id.checkDeporteFutbol);
         checkDeporteNatacion = findViewById(R.id.checkDeporteNatacion);
-        checkPeliculaAccion = findViewById(R.id.checkPeliculaAccion);
+        checkPeliculaAccion  = findViewById(R.id.checkPeliculaAccion);
         checkPeliculaComedia = findViewById(R.id.checkPeliculaComedia);
-        checkViajePlaya = findViewById(R.id.checkViajePlaya);
-        checkViajeMontana = findViewById(R.id.checkViajeMontana);
-        btnGuardarPreferencias = findViewById(R.id.btnGuardarPreferencias);
+        checkViajePlaya      = findViewById(R.id.checkViajePlaya);
+        checkViajeMontana    = findViewById(R.id.checkViajeMontana);
+        btnGuardarPreferencias  = findViewById(R.id.btnGuardarPreferencias);
         btnRegresarPreferencias = findViewById(R.id.btnRegresarPreferencias);
 
+        // Cargar preferencias existentes
         for (Preferencias p : AgendaActivity.listaPreferencias) {
             if (p.getCedula().equals(AgendaActivity.cedulaTemp)) {
                 checkMusicaRock.setChecked(p.isMusicaRock());
@@ -56,7 +55,6 @@ public class PreferenciasActivity extends AppCompatActivity {
                     break;
                 }
             }
-
             if (prefExistente == null) {
                 prefExistente = new Preferencias();
                 prefExistente.setCedula(AgendaActivity.cedulaTemp);
@@ -73,6 +71,8 @@ public class PreferenciasActivity extends AppCompatActivity {
             prefExistente.setPeliculaComedia(checkPeliculaComedia.isChecked());
             prefExistente.setViajePlaya(checkViajePlaya.isChecked());
             prefExistente.setViajeMontana(checkViajeMontana.isChecked());
+
+            DataManager.guardarPreferencias(this);
 
             Toast.makeText(this, "Preferencias guardadas correctamente", Toast.LENGTH_SHORT).show();
             finish();

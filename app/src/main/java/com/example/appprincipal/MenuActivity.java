@@ -25,7 +25,7 @@ public class MenuActivity extends AppCompatActivity {
         });
 
         btnAgenda.setOnClickListener(v -> {
-            Intent intent = new Intent(MenuActivity.this, AgendaActivity.class);
+            Intent intent = new Intent(MenuActivity.this, AgendaMenuActivity.class);
             startActivity(intent);
         });
 
